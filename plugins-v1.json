@@ -1,0 +1,130 @@
+[
+  {
+    "api": 1,
+    "id": "svyaz-ai",
+    "version": "1.0.0",
+    "name": "Связь AI",
+    "description": "Чат с ChatGPT через Codex. Диктовка Vosk и озвучка Piper работают на компьютере.",
+    "permissions": [
+      "chat",
+      "today",
+      "draft",
+      "mic",
+      "speech"
+    ],
+    "commands": [
+      {
+        "label": "Мой день",
+        "action": "today"
+      },
+      {
+        "label": "С чего начать?",
+        "action": "askToday",
+        "prompt": "Предложи порядок задач на сегодня и объясни первый шаг."
+      },
+      {
+        "label": "Новая задача",
+        "action": "draft"
+      }
+    ]
+  },
+  {
+    "api": 1,
+    "id": "moy-den",
+    "version": "1.0.0",
+    "name": "Мой день",
+    "description": "Показывает открытые задачи на сегодня без сети и ИИ.",
+    "permissions": [
+      "today"
+    ],
+    "commands": [
+      {
+        "label": "Задачи на сегодня",
+        "action": "today"
+      }
+    ]
+  },
+  {
+    "api": 1,
+    "id": "bystrye-dela",
+    "version": "1.0.0",
+    "name": "Быстрые дела",
+    "description": "Подбирает дела на 5, 15 или 30 минут по вашей оценке времени.",
+    "permissions": [
+      "shortTasks"
+    ],
+    "commands": [
+      {
+        "label": "До 5 минут",
+        "action": "shortTasks",
+        "minutes": 5
+      },
+      {
+        "label": "До 15 минут",
+        "action": "shortTasks",
+        "minutes": 15
+      },
+      {
+        "label": "До 30 минут",
+        "action": "shortTasks",
+        "minutes": 30
+      }
+    ]
+  },
+  {
+    "api": 1,
+    "id": "prosrochennoe",
+    "version": "1.0.0",
+    "name": "Просроченное",
+    "description": "Показывает дела за прошлые дни, начиная с самых старых.",
+    "permissions": [
+      "overdue"
+    ],
+    "commands": [
+      {
+        "label": "Показать просроченные",
+        "action": "overdue"
+      }
+    ]
+  },
+  {
+    "api": 1,
+    "id": "golosovye-vhodyaschie",
+    "version": "1.0.0",
+    "name": "Голосовые входящие",
+    "description": "Запишите задачу голосом и проверьте текст перед добавлением.",
+    "permissions": [
+      "draft",
+      "mic"
+    ],
+    "commands": [
+      {
+        "label": "Новая задача",
+        "action": "draft"
+      }
+    ]
+  },
+  {
+    "api": 1,
+    "id": "razbit-na-shagi",
+    "version": "1.0.0",
+    "name": "Разбить на шаги",
+    "description": "Опишите цель. ChatGPT предложит первый шаг или короткий план.",
+    "permissions": [
+      "chat",
+      "draft"
+    ],
+    "commands": [
+      {
+        "label": "Первый шаг",
+        "action": "ask",
+        "prompt": "Предложи одно конкретное действие на пять минут, чтобы начать. Напиши только название действия для задачи. Моя цель: "
+      },
+      {
+        "label": "Составить план",
+        "action": "ask",
+        "prompt": "Разложи цель на 3–5 последовательных действий. Для каждого укажи признак готовности и примерную длительность. Моя цель: "
+      }
+    ]
+  }
+]
